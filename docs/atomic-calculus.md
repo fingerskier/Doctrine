@@ -48,9 +48,7 @@ A [A [B]] -> A [[B]] (DE inner A) -> A B (DC) -> B (E). Valid.
 B [A [B]] does not entail A. Countervaluation A=false, B=true. Removing inner B yields B [A []], whose second expression is always true; it cannot justify A. The countervaluation proves non-entailment, not merely failure to find a rewrite.
 
 ### A6. Law of noncontradiction from empty root
-epsilon -> [[]] (DC around empty region) -> [[ ] A] (I into outer cut) is not the desired result; instead use iteration inside a cut with a matched occurrence:
-epsilon -> [[]] (DC around empty region) -> [[A] A] (replace empty inner region with A via a permitted sequence only if independently justified).
-Do not certify this proposed sequence. Use the following independently valid construction: epsilon -> [[]] (DC); insert A in depth 1 to obtain [A []]; insert A inside the depth-1 region of a separate derivation only under valid rules. The target [A [A]] is a tautology by truth evaluation; a rewrite certificate can be constructed from epsilon -> [[]] -> [A []] -> [A [A]] by IT of A into the empty inner cut. This last step copies A from depth 1 to depth 2. Final certificate: DC, I, IT. Earlier exploratory alternatives are not certificates.
+epsilon -> [[]] (DC around empty region) -> [A []] (I into depth 1) -> [A [A]] (IT copies A from depth 1 into depth 2). The target is NOT(A AND NOT A), a tautology. Valid.
 
 ## Profile Beta-0 candidate (not a verified rewrite calculus)
 
