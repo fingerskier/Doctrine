@@ -28,3 +28,11 @@ Use stable citation IDs in research documents. Record what is inherited, what is
 ## Research queue
 
 Review primary Peirce texts, complete Sowa and Milner treatments, graph rewriting, symbol grounding, formal ontology, category theory/string diagrams, and Spencer-Brown's Laws of Form. Add verified bibliographic entries before relying on these sources.
+
+## Essence and structural classification
+
+- [FIN1994] Kit Fine, Essence and Modality, Philosophical Perspectives 8 (1994), 1–16. https://doi.org/10.2307/2214160 — distinguishes constitutive essence from mere necessity. Abstract and [IEP overview](https://iep.utm.edu/fine-k/) consulted; full primary text not reviewed.
+- [HAB2009] Annegret Habel and Karl-Heinz Pennemann, Correctness of high-level transformation systems relative to nested conditions, Mathematical Structures in Computer Science (2009). [Publisher](https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/correctness-of-highlevel-transformation-systems-relative-to-nested-conditions/680F641F9356C8C67079778660C31291). Abstract consulted; nested graph conditions express first-order graph properties.
+- [OWL2012] W3C, [OWL 2 Web Ontology Language Primer, second edition](https://www.w3.org/TR/owl-primer/), 2012. Class definitions, subsumption and open-world semantics; related precedent, not Doctrine's graph matching specification.
+
+Doctrine's structural essence proposal is an adaptation of constraint-based classification with explicit constitutive commitments, not an established reduction of metaphysical essence.
