@@ -24,6 +24,8 @@ Doctrine is independent of storage. [Mobius](https://github.com/WyrdDB/Mobius) i
 - [Semantic periodic table and intentional topology](docs/semantic-topology.md)
 - [Bibliography and prior art](docs/bibliography.md)
 
+- [Essence and structural categories](docs/essence-and-category.md)
+
 ## Initial milestone
 
 Specify a small typed graph calculus and its interpretation, then implement a deterministic validator and proof checker. Test classical syllogisms, ambiguous definitions, competing accounts of consciousness and counterexamples.
