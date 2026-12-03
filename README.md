@@ -20,6 +20,10 @@ Doctrine is independent of storage. [Mobius](https://github.com/WyrdDB/Mobius) i
 - [Primitives and structural semantics](docs/primitives.md)
 - [Reasoning and epistemic contexts](docs/reasoning.md)
 
+- [Atomic calculus and mini-proofs](docs/atomic-calculus.md)
+- [Semantic periodic table and intentional topology](docs/semantic-topology.md)
+- [Bibliography and prior art](docs/bibliography.md)
+
 ## Initial milestone
 
 Specify a small typed graph calculus and its interpretation, then implement a deterministic validator and proof checker. Test classical syllogisms, ambiguous definitions, competing accounts of consciousness and counterexamples.
