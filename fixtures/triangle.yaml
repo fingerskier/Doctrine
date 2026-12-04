@@ -1,0 +1,7 @@
+complete: true
+points: [{id: a}, {id: b}, {id: c}, {id: d}]
+connections:
+  - {id: ab, endpoints: [a,b]}
+  - {id: bc, endpoints: [b,c]}
+  - {id: ca, endpoints: [c,a]}
+  - {id: ad, endpoints: [a,d]}
