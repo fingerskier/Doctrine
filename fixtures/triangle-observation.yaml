@@ -1,0 +1,4 @@
+kind: fixed-vertices
+vertices: [a, b, c]
+present: [[a, b]]
+absent: [[a, c]]

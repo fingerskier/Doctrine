@@ -37,7 +37,7 @@ Requires Node.js 22 or later.
     npm run experiment
     npm run cli -- classify fixtures/triangle.yaml --category fixtures/triangle-category.yaml
 
-See [CLI guide](docs/cli.md) and [agent handoff](AGENTS.md). The starter implements atomic validation, a restricted graph matcher, Alpha-0 evaluation, countermodels and three certificate rewrite rules. Build and tests must be run locally; this initial connector-authored bootstrap has not been executed.
+See the [CLI guide](docs/cli.md) for the six Alpha-0 certificate transformations and the [research notes](docs/atomic-calculus.md) for their interpretation and limits. The laboratory also implements atomic validation, a restricted graph matcher, Alpha-0 evaluation and Boolean countermodels.
 
 ## Initial milestone
 

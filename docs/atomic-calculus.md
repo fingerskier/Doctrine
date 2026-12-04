@@ -1,6 +1,6 @@
 # Atomic calculus — experiment 001
 
-Status: hand-derived research draft. No implementation, machine verification, completeness proof for Doctrine or minimality claim.
+Status: research draft. Alpha-0 has an executable certificate checker and bounded Boolean tests. Beta-0 remains a proposal. Neither completeness nor minimality is claimed.
 
 ## Structural hypothesis
 
@@ -66,4 +66,14 @@ B4: root has negated child declaring x and Human(x): NOT exists x Human(x). Comp
 
 Alpha requires only points and boundaries plus juxtaposition and valuation. Connections express explicit shared arguments and relations in Beta-0; their strict necessity is unproved. Identity merging, scope movement and arbitrary edge insertion are unsafe. An inferred proposition must retain its context and proof certificate outside its expression graph.
 
-Next: deterministic Alpha-0 evaluator and local rewrite verifier, exhaustive small truth tables, mutation tests, scoped Beta-0 grammar and soundness obligations. Do not extend to causality, modality or knowledge before their interpretations are specified.
+### Executable follow-up: inference direction and occurrence identity
+
+The transformations are inherited from Peircean Alpha [PEI1903, SEP-EG], not proposed as new logical primitives. Doctrine's pre-step paths, insertion gaps and contiguous double-cut selections are certificate conventions (see [CLI guide](cli.md)). Copying a cut creates a distinct occurrence, not a shared mutable region. This changes neither the three-atom hypothesis nor the semantics of connections in other profiles.
+
+Erasure weakens a conjunction; insertion strengthens one. Each enclosing cut reverses the implication direction, which is why erasure needs even depth and insertion odd depth. Double cuts cancel under Boolean negation. For iteration, consider the region containing the source conjunct: when the source is false, the conjunction is false before and after; when true, inserting that conjunct elsewhere inside the region adds a true conjunct. This reasoning requires that the source itself survive unchanged. Deiteration reverses that copy. Thus the last two rule families are tested for equivalence; erasure and insertion require only forward entailment.
+
+`experiments/noncontradiction.yaml` replays A6 from the empty sheet and checks the endpoint by valuation. Conversely, `experiments/outward-copy.yaml` tests the tempting extension that copies an item *out of* its region. With A=false, `[A]` is true and `[A] A` is false. This is evidence against the extended rule, not just a rejected certificate. The affirming-consequent countermodel is retained separately.
+
+Run `npm test -- tests/soundness.test.ts` for the bounded one-step experiment. Over A and B, with at most three atom/cut occurrences per input forest, the run enumerated 73 premises and 72 nonempty insertion payloads. It checked 10,011 legal certificates against their expected targets and all four Boolean valuations (40,044 checks), and rejected 1,603 invalid certificates. The bound applies to inputs, not to the expanded result of a rewrite.
+
+A green run is evidence about this implementation on the enumerated domain, not a proof for arbitrary graph sizes, an argument for atom minimality, or an assessment of philosophical adequacy. Mutation tests and scoped Beta-0 soundness obligations remain open.

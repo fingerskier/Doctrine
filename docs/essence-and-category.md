@@ -28,6 +28,22 @@ E5: exact triangle entails contains triangle, which entails contains cycle. Reve
 E6: three-node directed path can represent a causal chain or a succession of events depending on edge interpretation. Structural isomorphism alone cannot establish conceptual equivalence.
 E7: model a parent as an entity with at least one interpreted parent-of relation. Removing one such link preserves category membership if another remains. A bare graph cannot determine biological, adoptive or legal parenthood without grounding and a declared definition. Unknown parent links in partial data do not prove non-parenthood.
 
+## E1: witness-deletion result
+
+Run `npm test -- tests/triangle-deletion.test.ts`. In the pendant fixture, deleting `ab` destroyed the only triangle; deleting `ad` preserved it. In K4, deleting an edge selected from a reported witness destroyed that witness, but two of the four distinct triangles survived. Different assignments to the same three vertices count as one triangle.
+
+The matcher agreed with an independent vertex-triple oracle on all 76 labelled simple undirected graphs on zero through four vertices and all 205 single-edge deletions (vertices retained). The test compares both the membership verdict and the set of witnessed triangles. No disagreement was found in this bounded, closed-graph experiment; it does not test incomplete knowledge or establish a general account of essence.
+
+## Hidden edges: absence versus ignorance
+
+On a fixed, fully known vertex set, record each possible edge as present (`+`), absent (`-`), or unobserved (`?`), in vertex-pair order. Only unobserved edges vary between completions. These are experiment inputs, not new atoms. Run `npx --no-install tsx experiments/hidden-edge.ts` for JSON counts; add `--certificates` for one positive and one negative completion per ambiguous observation. Exit 0 means the survey completed with no unexpected mismatch; an unexpected mismatch raises an error and exits nonzero.
+
+Across all 761 observations on zero through four vertices, the oracle examined 4,166 consistent observation/completion pairs. A triangle was forced in 94 observations, impossible in 273, and contingent in 394. The matcher, given only present edges and the global completeness flag, returned unknown in 221 impossible cases. It made no incorrect definite claim within the bound.
+
+For example, on `abc` with pairs `ab, ac, bc`, `-??` rules out a triangle while `???` permits both outcomes. Both project to the same three points, no recorded edges, and `complete: false`. No decision rule on that projected input alone can distinguish them. This is an information limit of the projection, not evidence of unsound matching. See `tests/hidden-edge.test.ts` for the collision and checks on all ambiguous completions' certificates.
+
+The survey now runs the production fixed-vertex classifier on each of the same observations and checks its verdict against the independent completion oracle, not just the aggregate totals. In the JSON report, `truth` counts oracle verdicts, `fixedVertices` counts classifier verdicts, and `conservativeUnknowns` still counts only the legacy projection's missed negatives. The fixed-vertex input recovered all 221 negatives without changing any of the 394 genuinely unknown verdicts.
+
 ## Next implementation
 
 Implement exact and injective pattern matching on small finite graphs, Boolean constraints, witness certificates, explicit completeness and Unknown status, and mutation fixtures E1–E7. Then evaluate category subsumption via restricted constraint entailment; no general decision procedure is promised. Discover candidate definitions from examples, but require human review of counterexamples and constitutive commitments.

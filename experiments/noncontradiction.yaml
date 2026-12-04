@@ -1,0 +1,10 @@
+name: E003-noncontradiction
+kind: proof
+expect: true
+certificate:
+  premises: []
+  conclusion: '[A [A]]'
+  steps:
+    - {rule: double-cut-intro, region: [], index: 0, count: 0}
+    - {rule: insert, region: [0], index: 0, expression: A}
+    - {rule: iterate, sourceRegion: [0], sourceIndex: 0, region: [0, 1], index: 0}

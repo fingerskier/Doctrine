@@ -1,0 +1,5 @@
+name: E004-outward-copy-is-not-iteration
+kind: entailment
+premises: '[A]'
+conclusion: '[A] A'
+expect: false

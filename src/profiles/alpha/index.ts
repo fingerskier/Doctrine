@@ -11,7 +11,13 @@ export function parse(s:string):Region{
  if(stack.length!==1) throw Error('Unclosed boundary');return root;
 }
 export function evaluate(r:Region,v:Record<string,boolean>):boolean{
- return r.every(x=>{if(typeof x!=='string')return !evaluate(x,v);if(!Object.hasOwn(v,x)||typeof v[x]!=='boolean')throw Error('Missing Boolean valuation: '+x);return v[x];});
+ let value=true;
+ for(const x of r){
+  if(typeof x==='string'&&(!Object.hasOwn(v,x)||typeof v[x]!=='boolean'))throw Error('Missing Boolean valuation: '+x);
+  const conjunct=typeof x==='string'?v[x]:!evaluate(x,v);
+  value=value&&conjunct;
+ }
+ return value;
 }
 export function symbols(r:Region):string[]{return [...new Set(r.flatMap(x=>typeof x==='string'?[x]:symbols(x)))].sort();}
 export function entail(p:Region,q:Region){
@@ -21,5 +27,5 @@ export function entail(p:Region,q:Region){
  if(evaluate(p,v)&&!evaluate(q,v))return {valid:false,countermodel:v};
  }return {valid:true,countermodel:null};
 }
-export function canonical(r:Region):string{return JSON.stringify(r.map(x=>typeof x==='string'?JSON.stringify(x):canonical(x)).sort());}
+export function canonical(r:Region):string{return '['+r.map(x=>typeof x==='string'?JSON.stringify(x):canonical(x)).sort().join(',')+']';}
 export function print(r:Region):string{return r.map(x=>typeof x==='string'?x:'['+print(x)+']').join(' ');}
