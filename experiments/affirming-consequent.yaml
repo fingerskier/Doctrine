@@ -1,0 +1,5 @@
+name: E002-affirming-consequent
+kind: entailment
+premises: "B [A [B]]"
+conclusion: A
+expect: false
