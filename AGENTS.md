@@ -1,0 +1,5 @@
+# Doctrine research agent guidance
+
+Read docs/atomic-calculus.md, docs/essence-and-category.md and docs/bibliography.md before changing the calculus. Preserve the three-atom hypothesis; do not silently introduce new semantic primitives. Distinguish structural validation, model entailment, checked rewrite certificates and philosophical adequacy. Treat failed experiments as evidence; retain negative fixtures. Cite prior art with stable bibliography IDs. Do not claim minimality, novelty or completeness without proof.
+
+Run npm install, npm run build, npm test. Start with deterministic Alpha-0 and finite flat graph classification. Add independently checked tests for every rewrite. Current verifier only implements erasure, double-cut elimination and deiteration. Next: insertion, iteration, double-cut introduction, exhaustive rule soundness tests, mutation, Graphviz export, machine-readable semantic periodic table, then scoped Beta-0. No database or LLM dependencies yet. Keep CLI outputs machine-readable and document exit codes.
