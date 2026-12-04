@@ -1,0 +1,10 @@
+name: E001-modus-ponens
+kind: proof
+expect: true
+certificate:
+  premises: ["A", "[A [B]]"]
+  conclusion: B
+  steps:
+    - {rule: deiterate, region: [1], index: 0, sourceRegion: [], sourceIndex: 0}
+    - {rule: double-cut, region: [], index: 1}
+    - {rule: erase, region: [], index: 0}
