@@ -26,8 +26,21 @@ Doctrine is independent of storage. [Mobius](https://github.com/WyrdDB/Mobius) i
 
 - [Essence and structural categories](docs/essence-and-category.md)
 
+## CLI laboratory
+
+Requires Node.js 22 or later.
+
+    npm install
+    npm run build
+    npm test
+    npm run cli -- --help
+    npm run experiment
+    npm run cli -- classify fixtures/triangle.yaml --category fixtures/triangle-category.yaml
+
+See [CLI guide](docs/cli.md) and [agent handoff](AGENTS.md). The starter implements atomic validation, a restricted graph matcher, Alpha-0 evaluation, countermodels and three certificate rewrite rules. Build and tests must be run locally; this initial connector-authored bootstrap has not been executed.
+
 ## Initial milestone
 
 Specify a small typed graph calculus and its interpretation, then implement a deterministic validator and proof checker. Test classical syllogisms, ambiguous definitions, competing accounts of consciousness and counterexamples.
 
-Status: research/design draft v0.1; no implementation or universal ontology claimed.
+Status: experimental implementation v0.1; no verified general calculus or universal ontology claimed.
